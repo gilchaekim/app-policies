@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>언제더라 그룹 초대</title>
+<!--
+  언제더라 초대 QR·초대 링크가 여는 페이지 (2026-12-17, 스티치 Q2-3).
+  주소: join.html?code=K7Q2MF. "앱에서 열기"가 앱 링크 whenwasit://join?code= 로 앱의 초대 시트를 연다.
+  안드로이드 크롬·삼성 인터넷은 intent:// 주소로 열고, 앱이 없으면 플레이 스토어로 간다.
+  코드는 주소에서 읽어 글자 모양만 확인하고 화면에 글로만 넣는다 (서버에 보내지 않음).
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#231B15;background:#fff;word-break:keep-all}
+main{max-width:420px;min-height:100vh;margin:0 auto;padding:56px 24px 32px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tile{width:84px;height:84px;border-radius:22px;background:#F7F3EE;border:1px solid #D8CFC6;display:flex;align-items:center;justify-content:center}
+h1{font-size:1.6rem;margin:28px 0 16px}
+.code{display:inline-flex;gap:10px;align-items:center;padding:10px 18px;border:1px solid #D8CFC6;border-radius:999px;background:#F7F3EE;font-size:.85rem;color:#6B5E54}
+.code strong{font-size:1.1rem;letter-spacing:.18em;color:#231B15}
+.open{display:block;width:100%;margin-top:40px;padding:17px;border-radius:18px;background:#4A3426;color:#fff;font-size:1.05rem;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(74,52,38,.25)}
+.store{display:inline-block;margin-top:18px;color:#231B15;font-size:.9rem;font-weight:700;text-decoration:none}
+.bad{margin-top:32px;padding:14px 16px;border-radius:14px;background:#EFE8E2;font-size:.9rem;line-height:1.6}
+.hint{margin-top:auto;padding-top:40px;color:#6B5E54;font-size:.8rem;line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="tile" aria-hidden="true">
+    <svg width="52" height="36" viewBox="0 0 52 36" fill="none" stroke="#4A3426" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 34V12l5-8 5 7h6l5-7v30"/>
+      <path d="M27 34V12l5-8 5 7h6l5-7v30"/>
+      <path d="M4 34h44"/>
+      <path d="M10 20v2M18 20v2M33 20v2M41 20v2"/>
+    </svg>
+  </div>
+  <h1>언제더라 그룹 초대</h1>
+  <div id="code-box" class="code" hidden>초대 코드 <strong id="code-text"></strong></div>
+  <a id="open-app" class="open" href="#" hidden>앱에서 열기</a>
+  <a id="get-app" class="store" href="https://play.google.com/store/apps/details?id=com.leokim7783.whenwasit">앱이 없나요? 플레이 스토어에서 받기</a>
+  <p id="bad-code" class="bad" hidden>초대 주소가 잘렸거나 맞지 않아요.<br>받은 초대 코드 6자리를 앱에서 직접 넣어 주세요.</p>
+  <p class="hint">앱에서 함께 → 초대 코드 넣기에 코드를 넣어도 돼요<br>초대 코드는 48시간 동안 쓸 수 있어요</p>
+</main>
+<script>
+(function () {
+  var SCHEME = 'whenwasit';
+  var PACKAGE_NAME = 'com.leokim7783.whenwasit';
+  var STORE_URL = 'https://play.google.com/store/apps/details?id=' + PACKAGE_NAME;
+  // 앱과 같은 규칙: 6자리, 헷갈리는 글자(I·O·0·1) 없음, 띄어쓰기·하이픈은 지운다
+  var raw = new URLSearchParams(location.search).get('code') || '';
+  var code = raw.replace(/[\s-]/g, '').toUpperCase();
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
+    document.getElementById('bad-code').hidden = false;
+    return;
+  }
+  document.getElementById('code-text').textContent = code;
+  document.getElementById('code-box').hidden = false;
+  var appLink = SCHEME + '://join?code=' + code;
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var openLink = isAndroid
+    ? 'intent://join?code=' + code + '#Intent;scheme=' + SCHEME + ';package=' + PACKAGE_NAME +
+      ';S.browser_fallback_url=' + encodeURIComponent(STORE_URL) + ';end'
+    : appLink;
+  var openButton = document.getElementById('open-app');
+  openButton.href = openLink;
+  openButton.hidden = false;
+})();
+</script>
+</body>
+</html>
